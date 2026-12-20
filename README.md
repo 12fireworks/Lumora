@@ -98,6 +98,8 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ---
 
+**想和 AI 搭子合影？** [Kacha · 复古拍立得](https://github.com/12fireworks/Kacha) 可以把你和喜欢的搭子印在同一张相纸上。照片只在本机处理。[去拍一张](https://12fireworks.github.io/Kacha/)
+
 **创作 · 焱为光12.fireworks** · [MIT 许可](LICENSE) · [反馈问题](https://github.com/12fireworks/Lumora/issues)
 
 角色是以 AI 产品为灵感的非官方拟人创作。人物、包装、卡背和夜湖插画由 AI 生成，与相关品牌无官方合作或隶属关系。复用时请保留许可声明。

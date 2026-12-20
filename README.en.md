@@ -78,6 +78,8 @@ Open [localhost](http://127.0.0.1:8000/) or serve the project root on any static
 
 ---
 
+**Want a photo with an AI companion?** [Kacha](https://github.com/12fireworks/Kacha) puts you both in the same instant print. Your photo stays on your device. [Open the camera](https://12fireworks.github.io/Kacha/)
+
 **焱为光12.fireworks** · [MIT](LICENSE) · [Report an issue](https://github.com/12fireworks/Lumora/issues)
 
 The characters are unofficial interpretations of AI products. The illustrations are AI-generated. The project is independent of the brands depicted. Please retain the license notice when reusing the project.
