@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1536" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="gold" x2=".45" y2="1">
+      <stop stop-color="#986132"/><stop offset=".14" stop-color="#ffeab4"/>
+      <stop offset=".31" stop-color="#c48745"/><stop offset=".52" stop-color="#fff1be"/>
+      <stop offset=".7" stop-color="#c0803f"/><stop offset=".9" stop-color="#ffe2a6"/>
+      <stop offset="1" stop-color="#935326"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop stop-color="#ffe99f" stop-opacity=".19"/><stop offset=".73" stop-color="#ffd687" stop-opacity=".055"/><stop offset="1" stop-color="#ffe3b2" stop-opacity="0"/></radialGradient>
+    <path id="star" d="M0-26Q3-3 19 0 3 3 0 26-3 3-19 0-3-3 0-26Z"/>
+    <g id="corner">
+      <path d="M34 233C37 82 113 138 132 34M34 132C138 113 82 37 233 34M45 169Q68 81 120 62Q68 77 49 113Q59 71 100 44"/>
+      <path d="M35 268Q35 196 62 160Q107 102 160 62Q196 35 268 35M36 202Q52 104 103 103Q104 52 202 36"/>
+      <use xlink:href="#star" transform="translate(73 73) rotate(45) scale(.95)" fill="#ffedbe"/>
+      <use xlink:href="#star" transform="translate(36 248) scale(.51)" fill="#ffedbe"/>
+      <use xlink:href="#star" transform="translate(248 36) rotate(90) scale(.51)" fill="#ffedbe"/>
+    </g>
+    <g id="cap">
+      <path d="M290 25H443Q482 25 512 65Q542 25 581 25H734M365 35H430Q476 35 499 62L512 78L525 62Q548 35 594 35H659"/>
+      <path d="M456 33Q492 41 512 99Q532 41 568 33"/>
+      <use xlink:href="#star" transform="translate(512 39) scale(.84)" fill="#fff0bf"/>
+      <use xlink:href="#star" transform="translate(512 113) scale(.36)" fill="#ffecb3"/>
+    </g>
+  </defs>
+  <circle cx="512" cy="630" r="498" fill="url(#halo)"/>
+  <g fill="none">
+    <rect x="6" y="6" width="1012" height="1524" rx="45" stroke="url(#gold)" stroke-width="11"/>
+    <rect x="19" y="19" width="986" height="1498" rx="36" stroke="#120b10" stroke-opacity=".55" stroke-width="14"/>
+    <rect x="25" y="25" width="974" height="1486" rx="29" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M34 248V1288M990 248V1288" stroke="#fff0be" stroke-opacity=".62" stroke-width="1.5"/>
+    <g stroke="url(#gold)" stroke-width="3" stroke-linejoin="round">
+      <use xlink:href="#corner"/><use xlink:href="#corner" transform="translate(1024 0) scale(-1 1)"/>
+      <use xlink:href="#corner" transform="translate(0 1536) scale(1 -1)"/><use xlink:href="#corner" transform="translate(1024 1536) scale(-1 -1)"/>
+      <use xlink:href="#cap"/><use xlink:href="#cap" transform="translate(0 1536) scale(1 -1)"/>
+    </g>
+  </g>
+</svg>

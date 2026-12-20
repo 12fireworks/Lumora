@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 68" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="metal">
+      <stop stop-color="#b78a4d"/><stop offset=".23" stop-color="#ffffd3"/><stop offset=".52" stop-color="#c6a164"/><stop offset=".8" stop-color="#ffffd5"/><stop offset="1" stop-color="#d6a660"/>
+    </linearGradient>
+    <linearGradient id="silk" x2=".18" y2="1">
+      <stop stop-color="#f1c67b"/><stop offset=".47" stop-color="#ffedbe"/><stop offset="1" stop-color="#e8b668"/>
+    </linearGradient>
+  </defs>
+  <path d="M22 2H338Q338 12 351 14V23L359 34 351 45V54Q338 56 338 66H22Q22 56 9 54V45L1 34 9 23V14Q22 12 22 2Z" fill="#151a25" stroke="url(#metal)" stroke-width="1.6"/>
+  <path d="M25 5H335Q335 14 348 17V51Q335 54 335 63H25Q25 54 12 51V17Q25 14 25 5Z" fill="url(#silk)" stroke="#ffe9b7"/>
+  <path d="M29 9H331Q333 17 344 20V48Q333 51 331 59H29Q27 51 16 48V20Q27 17 29 9Z" stroke="#aa7638" stroke-opacity=".7"/>
+  <path d="M13 27 20 34 13 41 6 34ZM347 27 354 34 347 41 340 34Z" fill="#9f733d" stroke="#ffeca0"/>
+  <path d="M27 34H78M282 34H333" stroke="#c18c48"/>
+  <path d="M80 24Q81 33 89 34Q81 35 80 44Q79 35 71 34Q79 33 80 24ZM280 24Q281 33 289 34Q281 35 280 44Q279 35 271 34Q279 33 280 24Z" fill="#926438"/>
+</svg>

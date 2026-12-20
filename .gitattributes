@@ -1,0 +1,4 @@
+# Data URLs for local-file support. Review the artwork in docs/ or unpack it.
+art/chart.js -diff linguist-generated=true
+art/sleeves.js -diff linguist-generated=true
+art/layers/*.js -diff linguist-generated=true

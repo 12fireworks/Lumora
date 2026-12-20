@@ -1,0 +1,11 @@
+# Editable exports from art/layers.py and local illustration studies
+/art/images/
+/art/back.svg
+/art/*.webp
+!/art/faces.webp
+!/art/lake.webp
+!/art/lake-portrait.webp
+
+__pycache__/
+.DS_Store
+Thumbs.db

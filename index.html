@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=yes">
+  <meta name="theme-color" content="#071122">
+  <title>Lumora · 浮光图鉴</title>
+  <meta name="author" content="焱为光12.fireworks">
+  <meta name="description" content="12 位 AI 角色，24 张立体收藏卡。选一包，撕开封口，翻出属于你的特殊卡。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lumora · 浮光图鉴">
+  <meta property="og:description" content="把你常聊的 AI 做成一套闪卡，你最想抽到谁？每包 5 张，第一张就可能翻到特殊卡。">
+  <meta property="og:image" content="https://12fireworks.github.io/Lumora/docs/lumora.jpg">
+  <meta property="og:image:alt" content="夜湖上的三款角色卡包，落日序曲、月光花园与星海漫游">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./cards.css">
+</head>
+<body>
+  <div id="lake" aria-hidden="true"></div>
+  <div id="aura" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <header>
+    <div class="brand"><img src="./mark.svg" alt="">LUMORA<span>浮光图鉴</span></div>
+    <nav aria-label="工具">
+      <button id="album" class="glass" aria-label="打开图鉴">
+        <svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1Zm0 0v14"/></svg>
+        <span>图鉴</span><span id="total">0 / 24</span>
+      </button>
+      <button id="sound" class="glass icon" aria-label="音效" title="音效" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M3 9h3l5-4v14l-5-4H3z"/><path class="on" d="M15 8.5q3.5 3.5 0 7M18 5q7 7 0 14"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
+      </button>
+      <button id="source" class="glass icon" aria-label="关于与源码" title="关于与源码">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M11 11h1v6m-1.5 0h3M12 7.2v.3" stroke-width="2"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main id="app" data-step="pick">
+    <h1 class="sr">浮光图鉴 · AI 角色收藏卡</h1>
+    <section id="shelf" aria-label="选择卡包">
+      <div id="halo" aria-hidden="true"><div></div></div>
+      <div id="packs"></div>
+      <div id="switcher" role="group" aria-label="切换系列">
+        <button id="prev" class="arrow" aria-label="上一包"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div id="dots"></div>
+        <button id="next" class="arrow" aria-label="下一包"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div id="seam" aria-hidden="true"><i></i></div>
+    </section>
+    <section id="deck" aria-label="本次卡牌" hidden></section>
+    <div id="foot">
+      <h2 id="label">月光花园</h2>
+      <span id="hint">内含 5 张角色卡</span>
+      <div id="progress" aria-hidden="true"></div>
+      <button id="action" class="primary" disabled><span>开启卡包</span></button>
+    </div>
+    <button id="back" class="glass" hidden><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>重新选包</button>
+    <div id="speak" aria-live="polite" class="sr"></div>
+  </main>
+  <dialog id="book" aria-labelledby="book-title">
+    <div class="panel-head">
+      <img class="mark" src="./mark.svg" alt="">
+      <h2 id="book-title">浮光图鉴</h2><span id="count"></span>
+      <button class="glass icon close" aria-label="关闭图鉴"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+    </div>
+    <div id="editions" role="group" aria-label="选择卡片版本">
+      <button aria-pressed="true">普通卡 <span></span></button>
+      <button aria-pressed="false">特殊卡 <span></span></button>
+    </div>
+    <div id="pages"></div>
+    <p id="book-note"></p>
+  </dialog>
+  <dialog id="viewer" aria-label="赏卡">
+    <button class="glass icon close" aria-label="收起卡片"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+    <div id="edition"></div>
+    <div id="detail" tabindex="0" role="button" aria-label="拖动旋转，轻点翻面">
+      <canvas id="portrait" aria-hidden="true"></canvas>
+      <div id="paper" hidden aria-hidden="true"></div>
+    </div>
+    <div id="caption"><p id="story"></p><p id="signature"></p></div>
+    <div id="controls">
+      <button class="browse" aria-label="上一张已收录的卡" title="上一张"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="glass" id="turn"><svg viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-1 6M5 3v5h5"/></svg>翻面</button>
+      <button class="glass" id="spin" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="play" d="M6 4v16l13-8z"/><path class="stop" d="M8 5v14M16 5v14"/></svg><span>自动旋转</span></button>
+      <button class="browse" aria-label="下一张已收录的卡" title="下一张"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <div class="panel-head">
+      <div class="brand"><img src="./mark.svg" alt="">LUMORA</div>
+      <button class="glass icon close" aria-label="关闭说明"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+    </div>
+    <h2 id="info-title">浮光图鉴</h2>
+    <p>你常聊的 AI 走进了同一片星空。12 位角色，各有一张普通卡和一张特殊卡。</p>
+    <dl>
+      <dt>选包</dt><dd>每包 5 位不同角色，至少 3 位来自所选系列。</dd>
+      <dt>翻牌</dt><dd>每包有 1 张特殊卡，五个位置机会相同。任意系列都能集齐 24 张。</dd>
+      <dt>赏卡</dt><dd>点开卡片，拖动旋转，轻点翻面。图鉴保存在当前浏览器。</dd>
+    </dl>
+    <p class="credit">创作 · 焱为光12.fireworks</p>
+    <p class="fine">角色均为非官方创作，插画由 AI 生成。</p>
+    <a id="repo" class="glass" href="./README.md" target="_blank" rel="noopener">项目说明与源码 ↗</a>
+  </dialog>
+  <noscript>请启用 JavaScript 后打开卡包。</noscript>
+  <script src="./collection.js"></script>
+  <script src="./art/sleeves.js"></script>
+  <script src="./art/chart.js"></script>
+  <script src="./foil.js"></script>
+  <script src="./sound.js"></script>
+  <script src="./shelf.js"></script>
+  <script src="./card.js"></script>
+  <script src="./motion.js"></script>
+  <script src="./viewer.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
